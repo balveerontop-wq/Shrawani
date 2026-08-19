@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday Shrawani ❤️</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Hearts Background Layer -->
+  <div id="particles-bg"></div>
+
+  <!-- 1. SECRET LOADING SCREEN -->
+  <div id="loading-screen" class="screen">
+    <div class="stars"></div>
+    <div class="loader-content">
+      <p id="loading-text-1" class="fade-in">Wait… this isn't an ordinary website 👀</p>
+      <p id="loading-text-2" class="fade-in hidden">Someone made something for you.</p>
+      <p id="loading-text-3" class="fade-in hidden">Are you Shrawani? ❤️</p>
+      
+      <div id="loading-buttons" class="button-group hidden">
+        <button class="btn btn-primary" id="btn-yes">Yes, obviously 😌</button>
+        <button class="btn btn-secondary" id="btn-maybe">Maybe 👀</button>
+      </div>
+
+      <p id="funny-msg" class="funny-popup hidden">Nice try. I know it's you 😂</p>
+
+      <div id="final-enter-zone" class="hidden">
+        <p class="fade-in">Okay Shrawani… your surprise is ready.</p>
+
+        <button class="btn btn-glow" id="btn-enter">ENTER MY SURPRISE ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER (Hidden during load) -->
+  <div id="main-content" class="hidden">
+
+    <!-- SECRET HEARTS COUNTER HUD -->
+    <div id="heart-hud" class="heart-hud">
+      Found: <span id="found-hearts-count">0</span>/5 ❤️
+    </div>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Happy Birthday,<br><span class="highlight-name">Shrawani</span> ❤️</h1>
+        <p class="hero-subtitle">Today is special because you are.</p>
+        <button class="btn btn-glow" id="btn-start-journey">Start the journey ↓</button>
+        <p class="author-tag">Made with ❤️ by Rujul</p>
+      </div>
+    </section>
+
+    <!-- 3. BIRTHDAY CAKE INTERACTION -->
+    <section class="section container" id="cake-section">
+      <h2 class="section-title">Make a wish, birthday girl 🎂</h2>
+      <div class="cake-container">
+        <div class="cake">
+          <div class="plate"></div>
+          <div class="layer layer-bottom"></div>
+          <div class="layer layer-middle"></div>
+          <div class="layer layer-top"></div>
+          <div class="icing"></div>
+          <!-- Candle -->
+          <div class="candle" id="candle">
+            <div class="flame" id="flame"></div>
+          </div>
+        </div>
+      </div>
+      <p class="tap-hint">(Tap the flame to blow out the candle! ✨)</p>
+      <div id="wish-message" class="wish-message hidden">
+        <h3>Wish accepted ✨</h3>
+        <p>Now I hope at least one of those wishes has something to do with me 😌❤️</p>
+      </div>
+    </section>
+
+    <!-- 4. ROMANTIC LETTER -->
+    <section class="section container" id="letter-section">
+      <div class="letter-card">
+        <h2 class="letter-heading">Something I wanted to tell you… 💌</h2>
+        <div class="letter-body" id="letter-text"></div>
+        <div class="letter-signature" id="letter-sig"></div>
+      </div>
+    </section>
+
+    <!-- 5. PHOTO MEMORY WALL -->
+    <section class="section container" id="gallery-section">
+      <h2 class="section-title">Moments Captured in Time 📸</h2>
+      <p class="section-sub">Tap any photo to expand!</p>
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- JS injects 12 photo polaroids here -->
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox hidden">
+      <span class="lightbox-close">&times;</span>
+      <img id="lightbox-img" src="" alt="Memory">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+
+    <!-- 6. OUR STORY TIMELINE -->
+    <section class="section container" id="timeline-section">
+      <h2 class="section-title">Our Story Timeline 📖</h2>
+      <div class="timeline" id="timeline-container">
+        <!-- JS Injected -->
+      </div>
+    </section>
+
+    <!-- 7. FUNNY SHRAWANI SECTION -->
+    <section class="section container" id="funny-section">
+      <h2 class="section-title">Things Shrawani does that should be illegal 😂</h2>
+      <div class="funny-cards-grid" id="funny-grid">
+        <!-- JS Injected -->
+      </div>
+      <p class="funny-bottom-text">But honestly… I wouldn't change any of it. ❤️</p>
+    </section>
+
+    <!-- 8. WHY I LOVE YOU -->
+    <section class="section container" id="love-wall-section">
+      <h2 class="section-title">Reasons I Love You ❤️</h2>
+      <div class="love-card-display" id="love-card-display">
+        <p id="love-reason-text">Click the button below to reveal a reason!</p>
+      </div>
+      <button class="btn btn-primary" id="btn-next-reason">Give me another reason ✨</button>
+    </section>
+
+    <!-- 9. COUPLE QUIZ -->
+    <section class="section container" id="quiz-section">
+      <h2 class="section-title">How well do you know us? 👀</h2>
+      <div class="quiz-card" id="quiz-card">
+        <div id="quiz-question-container">
+          <p id="quiz-progress">Question 1 of 10</p>
+          <h3 id="quiz-question">Question text here</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+        </div>
+        <div id="quiz-result" class="hidden">
+          <h3>Quiz Complete! 🎉</h3>
+          <p id="quiz-score-text"></p>
+          <p id="quiz-feedback-text"></p>
+          <button class="btn btn-secondary" id="btn-restart-quiz">Try Again 🔄</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. "CHOOSE OUR DATE" GAME -->
+    <section class="section container" id="date-game-section">
+      <h2 class="section-title">If we could disappear somewhere together right now… 🗺️</h2>
+      <div class="date-card" id="date-card">
+        <h3 id="date-prompt">Pick a spot:</h3>
+        <div class="date-options" id="date-options"></div>
+        <div id="date-response" class="date-response hidden"></div>
+        <button class="btn btn-primary hidden" id="btn-next-date-round">One more question 👀</button>
+      </div>
+    </section>
+
+    <!-- 11. MYSTERY GIFT BOXES -->
+    <section class="section container" id="gifts-section">
+      <h2 class="section-title">Mystery Gift Boxes 🎁</h2>
+      <p class="section-sub">Tap a gift box to open its surprise!</p>
+      <div class="gifts-grid" id="gifts-grid">
+        <!-- JS Injected 5 gift boxes -->
+      </div>
+    </section>
+
+    <!-- 12. SECRET MESSAGE REVEAL (MODAL) -->
+    <div id="secret-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>YOU FOUND ALL 5 HEARTS! 😭❤️</h3>
+        <p class="secret-text">
+          Okay… here's your secret message:<br><br>
+          <strong>No matter how many birthdays pass, I hope I get to annoy you on many more of them.</strong>
+        </p>
+        <button class="btn btn-glow" id="btn-close-secret">Aww! ❤️</button>
+      </div>
+    </div>
+
+    <!-- 13. MUSIC PLAYER -->
+    <section class="section container" id="music-section">
+      <h2 class="section-title">Our Song 🎵</h2>
+      <div class="music-card">
+        <div class="disc-animation" id="music-disc">🎵</div>
+        <h3 id="song-title">Song Title</h3>
+        <p id="song-artist">Artist Name</p>
+
+        <!-- Hidden Audio Element -->
+        <audio id="audio-player" src="assets/song.mp3"></audio>
+
+        <div class="music-controls">
+          <button class="btn-icon" id="btn-play-pause">▶</button>
+        </div>
+        <p class="music-note" id="music-status-note">Tap play if you added assets/song.mp3!</p>
+      </div>
+    </section>
+
+    <!-- 14. MIDNIGHT SECTION -->
+    <section class="section midnight-section" id="midnight">
+      <div class="moon"></div>
+      <div class="stars-overlay"></div>
+      <div class="midnight-content">
+        <h2>Before this day ends… 🌙</h2>
+        <p>I just want you to know…</p>
+        <p class="midnight-highlight">I'm genuinely grateful that you exist.</p>
+        <h3>Happy Birthday, Shrawani. ❤️</h3>
+      </div>
+    </section>
+
+    <!-- 15. BIRTHDAY COUNTDOWN -->
+    <section class="section container" id="countdown-section">
+      <h2 class="section-title" id="countdown-title">Until your next birthday… ⏳</h2>
+      <div class="countdown-timer" id="countdown-timer">
+        <div class="time-box"><span id="days">00</span><label>Days</label></div>
+        <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+        <div class="time-box"><span id="minutes">00</span><label>Mins</label></div>
+        <div class="time-box"><span id="seconds">00</span><label>Secs</label></div>
+      </div>
+    </section>
+
+    <!-- 16. EASTER EGG BAR -->
+    <section class="section container text-center">
+      <button class="btn btn-secondary" id="btn-dont-click">Don't click this 👀</button>
+    </section>
+
+    <!-- 17. FINAL CINEMATIC SURPRISE -->
+    <section class="section container final-section" id="final-surprise">
+      <div class="final-card">
+        <h2>Wait…</h2>
+        <p>There's still one last thing.</p>
+        <button class="btn btn-glow" id="btn-final-trigger">Open the final surprise ❤️</button>
+      </div>
+    </section>
+
+    <!-- FINAL OVERLAY -->
+    <div id="final-overlay" class="final-overlay hidden">
+      <div class="final-modal-content">
+        <p class="cinematic-p">Shrawani…</p>
+        <p class="cinematic-p">Out of all the people in this huge world,</p>
+        <p class="cinematic-p">I'm just really glad I got to know you.</p>
+        <p class="cinematic-p">And if I could choose one thing for you today…</p>
+        <p class="cinematic-p highlight-gold">I'd choose happiness. Always.</p>
+        <h2>Happy Birthday, my favourite person. ❤️</h2>
+        <p class="sig">— Rujul</p>
+        <button class="btn btn-primary" id="btn-replay">Replay the surprise 🔄</button>
+      </div>
+    </div>
+
+    <!-- 18. FOOTER -->
+    <footer class="footer">
+      <p>Made with too much love and slightly too much coding 😂❤️</p>
+      <p class="brand">Rujul × Shrawani <span id="footer-heart" style="cursor:pointer;">❤️</span></p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
